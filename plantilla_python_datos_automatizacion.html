@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python desde Cero: Análisis de Datos y Automatización</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/python.min.js"></script>
+    <style>
+        body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+        pre code.hljs { border-radius: 0.5rem; padding: 1.25rem; font-size: 0.875rem; }
+        .tab-active { border-bottom: 2px solid #2563eb; color: #2563eb; font-weight: 600; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased">
+
+    <!-- Navbar -->
+    <nav class="sticky top-0 z-50 bg-white/90 backdrop-blur border-b border-slate-200">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <span class="bg-blue-600 text-white font-bold px-2.5 py-1 rounded-md text-sm">PY</span>
+                <span class="font-bold text-slate-900 tracking-tight">Ruta Práctica: Datos & RPA</span>
+            </div>
+            <div class="hidden md:flex space-x-6 text-sm font-medium text-slate-600">
+                <a href="#modulo-1" class="hover:text-blue-600 transition">1. Fundamentos</a>
+                <a href="#modulo-2" class="hover:text-blue-600 transition">2. Estructuras</a>
+                <a href="#modulo-3" class="hover:text-blue-600 transition">3. Análisis de Datos</a>
+                <a href="#modulo-4" class="hover:text-blue-600 transition">4. Automatización</a>
+                <a href="#retos" class="hover:text-blue-600 transition text-blue-600 font-semibold">Retos Prácticos</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <header class="bg-slate-900 text-white py-16 px-4">
+        <div class="max-w-4xl mx-auto text-center">
+            <span class="inline-block bg-blue-500/20 text-blue-300 text-xs font-semibold px-3 py-1 rounded-full mb-4 border border-blue-400/30">
+                GUÍA INTERACTIVA AUTOCONTENIDA
+            </span>
+            <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight mb-4">
+                Python desde Cero para <span class="text-blue-400">Datos</span> y <span class="text-emerald-400">Automatización</span>
+            </h1>
+            <p class="text-slate-300 text-lg max-w-2xl mx-auto mb-8">
+                Aprende la sintaxis esencial sin relleno teórico y aplícala de inmediato en limpieza de datos con Pandas y automatización de archivos, reportes y APIs.
+            </p>
+            <div class="flex flex-wrap justify-center gap-4 text-sm">
+                <div class="bg-slate-800 px-4 py-2 rounded-lg border border-slate-700">
+                    <span class="text-slate-400">Requisitos:</span> Python 3.10+ & VS Code
+                </div>
+                <div class="bg-slate-800 px-4 py-2 rounded-lg border border-slate-700">
+                    <span class="text-slate-400">Librerías clave:</span> <code class="text-emerald-400">pandas, openpyxl, requests, pathlib</code>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-16">
+
+        <!-- MÓDULO 1 -->
+        <section id="modulo-1" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8">
+            <div class="flex items-center gap-3 mb-4">
+                <span class="bg-blue-100 text-blue-700 font-bold px-3 py-1 rounded-lg text-sm">Módulo 01</span>
+                <h2 class="text-2xl font-bold text-slate-900">Fundamentos Esenciales (Sintaxis Base)</h2>
+            </div>
+            <p class="text-slate-600 mb-6">
+                En Python no usas llaves <code class="bg-slate-100 px-1.5 py-0.5 rounded text-pink-600">{}</code> ni punto y coma <code class="bg-slate-100 px-1.5 py-0.5 rounded text-pink-600">;</code>. La estructura del código se define mediante la <strong>indentación</strong> (4 espacios).
+            </p>
+
+            <div class="grid md:grid-cols-2 gap-6 mb-6">
+                <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                    <h3 class="font-semibold text-slate-900 mb-2">Variables y Tipos de Datos</h3>
+                    <ul class="text-sm text-slate-600 space-y-1.5">
+                        <li><code class="text-blue-600 font-semibold">str</code> (Texto): <code>"Reporte_Ventas"</code></li>
+                        <li><code class="text-blue-600 font-semibold">int</code> (Entero): <code>1500</code></li>
+                        <li><code class="text-blue-600 font-semibold">float</code> (Decimal): <code>19.99</code></li>
+                        <li><code class="text-blue-600 font-semibold">bool</code> (Booleano): <code>True</code> / <code>False</code></li>
+                    </ul>
+                </div>
+                <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                    <h3 class="font-semibold text-slate-900 mb-2">F-Strings (Interpolación limpia)</h3>
+                    <p class="text-sm text-slate-600 mb-2">La forma moderna de combinar texto y variables:</p>
+                    <code class="block bg-slate-900 text-emerald-400 text-xs p-2.5 rounded">
+                        archivo = f"ventas_{mes}_{anio}.xlsx"
+                    </code>
+                </div>
+            </div>
+
+            <div class="relative">
+                <button onclick="copyCode(this)" class="absolute top-3 right-3 bg-slate-700 hover:bg-slate-600 text-white text-xs px-2.5 py-1 rounded transition">Copiar</button>
+                <pre><code class="language-python"># 1. Variables, condicionales y funciones reutilizables
+def calcular_comision(ventas_totales: float, meta: float = 10000.0) -> float:
+    """Calcula el bono si el asesor supera la meta mensual."""
+    if ventas_totales >= meta:
+        bono = ventas_totales * 0.08
+        estado = "Meta cumplida"
+    elif ventas_totales >= meta * 0.8:
+        bono = ventas_totales * 0.03
+        estado = "Cerca de meta"
+    else:
+        bono = 0.0
+        estado = "Sin bono"
+    
+    print(f"Estado: {estado} | Ventas: ${ventas_totales:,.2f} | Bono: ${bono:,.2f}")
+    return bono
+
+# Ejecución
+calcular_comision(12500.50)</code></pre>
+            </div>
+        </section>
+
+        <!-- MÓDULO 2 -->
+        <section id="modulo-2" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8">
+            <div class="flex items-center gap-3 mb-4">
+                <span class="bg-indigo-100 text-indigo-700 font-bold px-3 py-1 rounded-lg text-sm">Módulo 02</span>
+                <h2 class="text-2xl font-bold text-slate-900">Listas, Diccionarios y Bucles (El motor de los datos)</h2>
+            </div>
+            <p class="text-slate-600 mb-6">
+                Casi cualquier JSON de una API o fila de Excel se representa en Python como una <strong>lista de diccionarios</strong>. Dominar esto es el 80% del trabajo diario.
+            </p>
+
+            <div class="relative">
+                <button onclick="copyCode(this)" class="absolute top-3 right-3 bg-slate-700 hover:bg-slate-600 text-white text-xs px-2.5 py-1 rounded transition">Copiar</button>
+                <pre><code class="language-python"># Estructura típica extraída de una API o Base de Datos
+transacciones = [
+    {"id": "TX-01", "cliente": "Laura", "monto": 450.0, "estado": "aprobado"},
+    {"id": "TX-02", "cliente": "Carlos", "monto": 120.0, "estado": "rechazado"},
+    {"id": "TX-03", "cliente": "Ana", "monto": 890.0, "estado": "aprobado"},
+]
+
+# Recorrer y filtrar con bucle tradicional
+aprobadas = []
+for tx in transacciones:
+    if tx["estado"] == "aprobado":
+        aprobadas.append(tx["monto"])
+
+# Forma Pythonic (List Comprehension - 1 línea)
+total_aprobado = sum([tx["monto"] for tx in transacciones if tx["estado"] == "aprobado"])
+
+print(f"Transacciones aprobadas: {len(aprobadas)} | Total recaudado: ${total_aprobado:,.2f}")</code></pre>
+            </div>
+        </section>
+
+        <!-- MÓDULO 3 -->
+        <section id="modulo-3" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8">
+            <div class="flex items-center justify-between flex-wrap gap-2 mb-4">
+                <div class="flex items-center gap-3">
+                    <span class="bg-emerald-100 text-emerald-700 font-bold px-3 py-1 rounded-lg text-sm">Módulo 03</span>
+                    <h2 class="text-2xl font-bold text-slate-900">Análisis de Datos con Pandas</h2>
+                </div>
+                <code class="text-xs bg-slate-100 text-slate-700 px-3 py-1 rounded-full border">pip install pandas openpyxl</code>
+            </div>
+            <p class="text-slate-600 mb-6">
+                <strong>Pandas</strong> es como tener Excel con esteroides dentro de Python. Permite limpiar miles de filas, cruzar tablas, agrupar métricas y exportar reportes en segundos.
+            </p>
+
+            <div class="relative">
+                <button onclick="copyCode(this)" class="absolute top-3 right-3 bg-slate-700 hover:bg-slate-600 text-white text-xs px-2.5 py-1 rounded transition">Copiar</button>
+                <pre><code class="language-python">import pandas as pd
+
+# 1. Simulamos datos crudos (en la práctica usarías: df = pd.read_excel("ventas.xlsx"))
+datos_crudos = {
+    "fecha": ["2026-10-01", "2026-10-01", "2026-10-02", "2026-10-03", "2026-10-03"],
+    "ciudad": ["Cali", "Bogotá", "Cali", "Medellín", "Cali"],
+    "producto": ["Plan Pro", "Plan Básico", "Plan Pro", "Plan Pro", None],
+    "ingresos": [250.0, 100.0, 250.0, 250.0, 100.0]
+}
+
+df = pd.DataFrame(datos_crudos)
+
+# 2. Limpieza de datos
+df["producto"] = df["producto"].fillna("Sin Especificar")  # Rellenar nulos
+df["iva"] = df["ingresos"] * 0.19                         # Crear columna calculada
+df["total"] = df["ingresos"] + df["iva"]
+
+# 3. Análisis y Agrupación (Tabla dinámica)
+resumen_ciudad = df.groupby("ciudad").agg(
+    cantidad_ventas=("producto", "count"),
+    ingreso_neto=("ingresos", "sum"),
+    ticket_promedio=("total", "mean")
+).reset_index()
+
+print("--- RESUMEN POR CIUDAD ---")
+print(resumen_ciudad)
+
+# 4. Exportar resultado limpio a Excel
+# resumen_ciudad.to_excel("reporte_gerencial.xlsx", index=False)</code></pre>
+            </div>
+        </section>
+
+        <!-- MÓDULO 4 -->
+        <section id="modulo-4" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8">
+            <div class="flex items-center justify-between flex-wrap gap-2 mb-4">
+                <div class="flex items-center gap-3">
+                    <span class="bg-amber-100 text-amber-800 font-bold px-3 py-1 rounded-lg text-sm">Módulo 04</span>
+                    <h2 class="text-2xl font-bold text-slate-900">Automatización de Archivos y APIs</h2>
+                </div>
+                <code class="text-xs bg-slate-100 text-slate-700 px-3 py-1 rounded-full border">pip install requests</code>
+            </div>
+            <p class="text-slate-600 mb-6">
+                Automatizar tareas repetitivas consiste en conectar entradas (carpetas locales, APIs web, correos) con salidas estructuradas sin intervención manual.
+            </p>
+
+            <!-- Tabs para los 2 ejemplos de automatización -->
+            <div class="border-b border-slate-200 mb-4 flex space-x-6 text-sm">
+                <button onclick="switchTab('tab-archivos', this)" class="pb-2 tab-active">Caso A: Organizador de Carpetas</button>
+                <button onclick="switchTab('tab-api', this)" class="pb-2 text-slate-500 hover:text-slate-800">Caso B: Consumo de API + Alerta</button>
+            </div>
+
+            <div id="tab-archivos" class="relative">
+                <button onclick="copyCode(this)" class="absolute top-3 right-3 bg-slate-700 hover:bg-slate-600 text-white text-xs px-2.5 py-1 rounded transition">Copiar</button>
+                <pre><code class="language-python">from pathlib import Path
+import shutil
+
+# Automatización: Clasificar archivos desordenados por extensión
+carpeta_origen = Path("./descargas_prueba")
+carpeta_origen.mkdir(exist_ok=True)  # Crea la carpeta si no existe
+
+categorias = {
+    "Documentos": [".pdf", ".docx", ".txt"],
+    "Hojas_Calculo": [".xlsx", ".csv"],
+    "Imagenes": [".png", ".jpg", ".jpeg"]
+}
+
+for archivo in carpeta_origen.iterdir():
+    if archivo.is_file():
+        extension = archivo.suffix.lower()
+        for carpeta_destino, extensiones in categorias.items():
+            if extension in extensiones:
+                ruta_final = carpeta_origen / carpeta_destino
+                ruta_final.mkdir(exist_ok=True)
+                shutil.move(str(archivo), str(ruta_final / archivo.name))
+                print(f"Movido: {archivo.name} -> {carpeta_destino}/")</code></pre>
+            </div>
+
+            <div id="tab-api" class="relative hidden">
+                <button onclick="copyCode(this)" class="absolute top-3 right-3 bg-slate-700 hover:bg-slate-600 text-white text-xs px-2.5 py-1 rounded transition">Copiar</button>
+                <pre><code class="language-python">import requests
+from datetime import datetime
+
+# Automatización: Consultar tasa de cambio (TRM / USD) y evaluar umbral
+url = "https://open.er-api.com/v6/latest/USD"
+respuesta = requests.get(url, timeout=10)
+
+if respuesta.status_code == 200:
+    datos = respuesta.json()
+    tasa_cop = datos["rates"]["COP"]
+    fecha = datetime.now().strftime("%Y-%m-%d %H:%M")
+    
+    print(f"[{fecha}] 1 USD = ${tasa_cop:,.2f} COP")
+    
+    # Regla de negocio automatizada
+    if tasa_cop < 4100:
+        print("ALERTA: Dólar por debajo del umbral. Buen momento para compra de insumos.")
+else:
+    print(f"Error al consultar API: {respuesta.status_code}")</code></pre>
+            </div>
+        </section>
+
+        <!-- RETOS PRÁCTICOS INTERACTIVOS -->
+        <section id="retos" class="bg-slate-900 text-white rounded-2xl p-6 sm:p-8 shadow-lg">
+            <h2 class="text-2xl font-bold mb-2">Laboratorios Prácticos (Ponlo a prueba)</h2>
+            <p class="text-slate-400 text-sm mb-6">Intenta resolver cada reto en tu editor antes de desplegar la solución propuesta.</p>
+
+            <div class="space-y-4">
+                <!-- Reto 1 -->
+                <div class="bg-slate-800 rounded-xl p-5 border border-slate-700">
+                    <div class="flex justify-between items-start gap-4">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Reto 1 • Análisis de Datos</span>
+                            <h3 class="font-semibold text-lg mt-1">Consolidación de múltiples CSV de ventas</h3>
+                            <p class="text-slate-300 text-sm mt-1">
+                                Tienes 12 archivos CSV mensuales en una carpeta (<code class="text-emerald-300">ventas_ene.csv</code>, <code class="text-emerald-300">ventas_feb.csv</code>...). Escribe un script que los lea todos automáticamente, los una en un solo DataFrame y exporte el Top 5 de clientes con mayor facturación anual.
+                            </p>
+                        </div>
+                    </div>
+                    <button onclick="toggleSolution('sol-1')" class="mt-4 text-xs bg-blue-600 hover:bg-blue-500 text-white font-medium px-3 py-1.5 rounded transition">
+                        Ver / Ocultar Solución
+                    </button>
+                    <div id="sol-1" class="hidden mt-4">
+                        <pre><code class="language-python">from pathlib import Path
+import pandas as pd
+
+archivos_csv = list(Path("./ventas_mensuales").glob("*.csv"))
+lista_dfs = [pd.read_csv(archivo) for archivo in archivos_csv]
+
+df_anual = pd.concat(lista_dfs, ignore_index=True)
+top_5 = (
+    df_anual.groupby("cliente")["monto"]
+    .sum()
+    .sort_values(ascending=False)
+    .head(5)
+)
+top_5.to_excel("top_5_clientes.xlsx")
+print(top_5)</code></pre>
+                    </div>
+                </div>
+
+                <!-- Reto 2 -->
+                <div class="bg-slate-800 rounded-xl p-5 border border-slate-700">
+                    <div class="flex justify-between items-start gap-4">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Reto 2 • Automatización RPA</span>
+                            <h3 class="font-semibold text-lg mt-1">Generador masivo de recordatorios personalizados</h3>
+                            <p class="text-slate-300 text-sm mt-1">
+                                Lee un archivo Excel con columnas <code class="text-amber-300">nombre</code>, <code class="text-amber-300">saldo_vencido</code> y <code class="text-amber-300">dias_mora</code>. Filtra únicamente los clientes con más de 30 días de mora y genera un archivo de texto individual por cada cliente listo para enviar.
+                            </p>
+                        </div>
+                    </div>
+                    <button onclick="toggleSolution('sol-2')" class="mt-4 text-xs bg-blue-600 hover:bg-blue-500 text-white font-medium px-3 py-1.5 rounded transition">
+                        Ver / Ocultar Solución
+                    </button>
+                    <div id="sol-2" class="hidden mt-4">
+                        <pre><code class="language-python">import pandas as pd
+from pathlib import Path
+
+df = pd.read_excel("cartera.xlsx")
+morosos = df[df["dias_mora"] > 30]
+
+salida = Path("./mensajes_cobro")
+salida.mkdir(exist_ok=True)
+
+for _, fila in morosos.iterrows():
+    mensaje = (
+        f"Hola {fila['nombre']},\n"
+        f"Te recordamos que presentas un saldo pendiente de ${fila['saldo_vencido']:,.2f} "
+        f"con {fila['dias_mora']} días de mora.\nPor favor contáctanos para normalizar tu estado."
+    )
+    archivo_txt = salida / f"aviso_{fila['nombre'].replace(' ', '_')}.txt"
+    archivo_txt.write_text(mensaje, encoding="utf-8")</code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="border-t border-slate-200 bg-white py-8 text-center text-sm text-slate-500">
+        Plantilla de estudio local • Abre este archivo en cualquier navegador y practica en VS Code o Google Colab.
+    </footer>
+
+    <script>
+        hljs.highlightAll();
+
+        function copyCode(btn) {
+            const code = btn.nextElementSibling.innerText;
+            navigator.clipboard.writeText(code);
+            const original = btn.innerText;
+            btn.innerText = "¡Copiado!";
+            btn.classList.replace("bg-slate-700", "bg-emerald-600");
+            setTimeout(() => {
+                btn.innerText = original;
+                btn.classList.replace("bg-emerald-600", "bg-slate-700");
+            }, 1500);
+        }
+
+        function switchTab(tabId, btn) {
+            document.getElementById('tab-archivos').classList.add('hidden');
+            document.getElementById('tab-api').classList.add('hidden');
+            document.getElementById(tabId).classList.remove('hidden');
+
+            btn.parentElement.querySelectorAll('button').forEach(b => {
+                b.classList.remove('tab-active');
+                b.classList.add('text-slate-500');
+            });
+            btn.classList.add('tab-active');
+            btn.classList.remove('text-slate-500');
+        }
+
+        function toggleSolution(id) {
+            document.getElementById(id).classList.toggle('hidden');
+        }
+    </script>
+</body>
+</html>
+
+
