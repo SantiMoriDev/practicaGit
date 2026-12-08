@@ -13,4 +13,4 @@ Que bien por mí
 7. git add . : con este puedo agregar al staging de trabajo todos los archivos y directorios de la carpeta
 8. git commit -am : sirve para usar dos comandos en uno el add y el commit
 9. para modificar la descripcion de un commit con editor vim --> video 3
-10. 
+10. ojo es importante decir lo siguiente: 
